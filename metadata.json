@@ -1,0 +1,6 @@
+{
+  "name": "Mise — Producción Cocina",
+  "description": "Tablero minimalista de producción diaria, fichas paso a paso, caducidades y faltantes para cocina.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
