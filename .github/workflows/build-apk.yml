@@ -33,9 +33,38 @@ jobs:
 
       - name: Setup Capacitor Android project
         run: |
-          npm install --no-save --legacy-peer-deps @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npm install --no-save --legacy-peer-deps @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @resvg/resvg-js
           node -e "require('fs').writeFileSync('capacitor.config.json', JSON.stringify({ appId: 'com.edosushi.misecocina', appName: 'Mise Cocina', webDir: 'dist' }, null, 2))"
           npx cap add android
+          node -e '
+            const fs = require("fs");
+            const { Resvg } = require("@resvg/resvg-js");
+            const rawSvg = fs.readFileSync("public/icon.svg", "utf8");
+            const fullSvg = rawSvg.replace("<rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#111827\"/>", "<rect width=\"512\" height=\"512\" fill=\"#111827\"/>");
+            const fgInner = rawSvg
+              .replace("<rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#111827\"/>", "")
+              .replace("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" fill=\"none\">", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" fill=\"none\"><g transform=\"translate(256 256) scale(0.66) translate(-256 -256)\">")
+              .replace("</svg>", "</g></svg>");
+            const densities = [
+              { dir: "mipmap-mdpi", icon: 48, fg: 108 },
+              { dir: "mipmap-hdpi", icon: 72, fg: 162 },
+              { dir: "mipmap-xhdpi", icon: 96, fg: 216 },
+              { dir: "mipmap-xxhdpi", icon: 144, fg: 324 },
+              { dir: "mipmap-xxxhdpi", icon: 192, fg: 432 }
+            ];
+            for (const d of densities) {
+              const base = "android/app/src/main/res/" + d.dir;
+              const iconPng = new Resvg(fullSvg, { fitTo: { mode: "width", value: d.icon } }).render().asPng();
+              const fgPng = new Resvg(fgInner, { fitTo: { mode: "width", value: d.fg } }).render().asPng();
+              fs.writeFileSync(base + "/ic_launcher.png", iconPng);
+              fs.writeFileSync(base + "/ic_launcher_round.png", iconPng);
+              fs.writeFileSync(base + "/ic_launcher_foreground.png", fgPng);
+            }
+            fs.writeFileSync(
+              "android/app/src/main/res/values/ic_launcher_background.xml",
+              "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n    <color name=\"ic_launcher_background\">#111827</color>\n</resources>\n"
+            );
+          '
           node -e '
             const fs = require("fs");
             const mainActivity = [
