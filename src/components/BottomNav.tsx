@@ -54,7 +54,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   return (
     <nav
       aria-label="Navegación principal de cocina"
-      className="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-[#D8DEE6]"
+      className="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-[#D8DEE6] pb-[env(safe-area-inset-bottom)]"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-4 h-14 sm:h-16">
         {items.map((item) => {

@@ -28,7 +28,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   return (
     <header
-      className={`sticky top-0 z-30 border-b transition-colors ${
+      className={`sticky top-0 z-30 border-b pt-[env(safe-area-inset-top)] transition-colors ${
         isManagerMode
           ? 'bg-[#111827] border-[#1F2937] text-white'
           : 'bg-white border-[#D8DEE6] text-[#111827]'

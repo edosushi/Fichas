@@ -121,7 +121,7 @@ export default function App() {
   }, [focusedRecipe, state.recipes]);
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] text-[#111827] pb-20 sm:pb-22 print:bg-white print:pb-0 print:min-h-0">
+    <div className="min-h-screen bg-[#F4F5F7] text-[#111827] pb-[calc(5.25rem+env(safe-area-inset-bottom))] sm:pb-[calc(5.5rem+env(safe-area-inset-bottom))] print:bg-white print:pb-0 print:min-h-0">
       <div className="print:hidden">
         <TopBar
           kitchenName={state.settings.kitchenName}
@@ -274,7 +274,7 @@ export default function App() {
 
       {/* Action Feedback Toast with Instant Undo */}
       {feedback && (
-        <div className="fixed bottom-16 sm:bottom-20 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md print:hidden">
+        <div className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] sm:bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md print:hidden">
           <div className="rounded-2xl bg-[#111827] text-white px-4 py-2.5 shadow-lg flex items-center justify-between gap-3">
             <span className="text-xs sm:text-sm font-bold truncate">{feedback.message}</span>
             <div className="flex items-center gap-1.5 shrink-0">
